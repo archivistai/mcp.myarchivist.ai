@@ -1,0 +1,19 @@
+{
+    "properties": {
+        "campaign_id": {
+            "type": "string"
+        },
+        "content_type": {
+            "type": "string"
+        },
+        "byte_size": {
+            "type": "integer"
+        }
+    },
+    "type": "object",
+    "required": [
+        "campaign_id",
+        "content_type",
+        "byte_size"
+    ]
+}

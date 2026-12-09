@@ -1,0 +1,11 @@
+{
+    "properties": {
+        "map_id": {
+            "type": "string"
+        }
+    },
+    "type": "object",
+    "required": [
+        "map_id"
+    ]
+}

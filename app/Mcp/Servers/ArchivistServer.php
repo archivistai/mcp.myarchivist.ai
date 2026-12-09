@@ -57,6 +57,12 @@ use App\Mcp\Tools\Locations\DeleteLocationTool;
 use App\Mcp\Tools\Locations\GetLocationTool;
 use App\Mcp\Tools\Locations\ListLocationsTool;
 use App\Mcp\Tools\Locations\UpdateLocationTool;
+use App\Mcp\Tools\Maps\CreateMapTool;
+use App\Mcp\Tools\Maps\DeleteMapTool;
+use App\Mcp\Tools\Maps\GetMapTool;
+use App\Mcp\Tools\Maps\InitMapUploadTool;
+use App\Mcp\Tools\Maps\ListMapsTool;
+use App\Mcp\Tools\Maps\UpdateMapTool;
 use App\Mcp\Tools\Moments\CreateMomentTool;
 use App\Mcp\Tools\Moments\DeleteMomentTool;
 use App\Mcp\Tools\Moments\GetMomentTool;
@@ -92,7 +98,7 @@ use Laravel\Mcp\Server\Transport\FakeTransporter;
 #[Name('Archivist AI')]
 #[Version('3.0.1')]
 #[Instructions(<<<'INSTRUCTIONS'
-Read/write access to Archivist AI TTRPG campaign data: campaigns, characters, sessions, beats, key moments (moments), hero awards, quotes, spotlights, factions, locations, items, quests, journals, journal folders, entity links, and entity images. Archivist AI is a campaign memory platform for tabletop RPG game masters and players.
+Read/write access to Archivist AI TTRPG campaign data: campaigns, characters, sessions, beats, key moments (moments), hero awards, quotes, spotlights, factions, locations, maps, items, quests, journals, journal folders, entity links, and entity images. Archivist AI is a campaign memory platform for tabletop RPG game masters and players.
 
 ## Wikilinks (IMPORTANT for write tools)
 
@@ -126,6 +132,10 @@ Textual references between records use `[[Target Name|Optional Alias]]` markup. 
    - **Pipe only when the visible label differs from the entity name**, e.g. `[[Queen Whatsherface|the queen]]` where the prose says "the queen".
    - **Never** write `[[Name|Name]]`, never put the "canonical" name on the left and a prose variant on the right for the same entity, and never mix look-alike characters (straight `'` vs curly `'`, etc.) across the pipe.
    - When re-wrapping aliases from `list_links`, the string inside `[[…]]` must match the stored `alias` field exactly.
+
+## Maps
+
+Location maps are read and written with `list_maps`, `get_map`, `init_map_upload`, `create_map`, `update_map`, and `delete_map`. List results do not include image bytes. To add an image, call `init_map_upload`, PUT the bytes to `upload_url` with the returned headers, then pass `image_url` to `create_map` or `update_map`. Reuse `external_key` (for example `row20:<id>`) so a later sync updates the same map. Do not send inline image data.
 
 ## Images
 
@@ -220,6 +230,14 @@ final class ArchivistServer extends Server
         CreateLocationTool::class,
         UpdateLocationTool::class,
         DeleteLocationTool::class,
+
+        // Maps
+        ListMapsTool::class,
+        GetMapTool::class,
+        InitMapUploadTool::class,
+        CreateMapTool::class,
+        UpdateMapTool::class,
+        DeleteMapTool::class,
 
         // Items
         ListItemsTool::class,

@@ -1,0 +1,67 @@
+{
+    "properties": {
+        "campaign_id": {
+            "type": "string"
+        },
+        "location_id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "scale": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "image_url": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "external_key": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "source": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "content_type": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "byte_size": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "width": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "height": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "campaign_id",
+        "location_id",
+        "name"
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "properties": {
+        "upload_url": {
+            "type": "string"
+        },
+        "image_url": {
+            "type": "string"
+        },
+        "object_key": {
+            "type": "string"
+        },
+        "headers": {
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "upload_url",
+        "image_url",
+        "object_key"
+    ]
+}

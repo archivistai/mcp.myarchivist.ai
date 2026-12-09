@@ -8,10 +8,20 @@ use Illuminate\Support\Facades\Http;
 
 class ArchivistClient
 {
+    private bool $useApp = false;
+
     public function __construct(
         private readonly string $token,
         private readonly bool $usesApiKey = true,
     ) {}
+
+    public function forApp(): self
+    {
+        $copy = clone $this;
+        $copy->useApp = true;
+
+        return $copy;
+    }
 
     public function get(string $path, array $query = [], ?int $timeout = null): Response
     {
@@ -50,10 +60,9 @@ class ArchivistClient
 
     private function request(?int $timeout = null): PendingRequest
     {
-        $request = Http::archivist(
-            token: $this->token,
-            usesApiKey: $this->usesApiKey,
-        );
+        $request = $this->useApp
+            ? Http::archivistApp(token: $this->token, usesApiKey: $this->usesApiKey)
+            : Http::archivist(token: $this->token, usesApiKey: $this->usesApiKey);
 
         if ($timeout !== null) {
             $request = $request->timeout($timeout);

@@ -1,0 +1,44 @@
+{
+    "properties": {
+        "page": {
+            "minimum": 1,
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "size": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "campaign_id": {
+            "type": "string"
+        },
+        "location_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "external_key": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "search": {
+            "type": [
+                "string",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "campaign_id"
+    ]
+}

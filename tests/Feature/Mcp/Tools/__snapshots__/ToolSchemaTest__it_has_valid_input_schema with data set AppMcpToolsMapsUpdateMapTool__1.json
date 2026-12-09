@@ -1,0 +1,77 @@
+{
+    "properties": {
+        "map_id": {
+            "type": "string"
+        },
+        "name": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "scale": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "location_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "image_url": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "external_key": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "source": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "content_type": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "byte_size": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "width": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "height": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "expected_revision": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "map_id"
+    ]
+}
