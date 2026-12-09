@@ -21,7 +21,7 @@ class MapData extends ArchivistDto
             'source' => ['nullable', 'string'],
             'created_at' => ['required', 'string'],
             'updated_at' => ['nullable', 'string'],
-            'versions' => ['nullable', 'array'],
+            'versions' => ['nullable', 'list'],
         ];
     }
 }
