@@ -1,0 +1,47 @@
+{
+    "properties": {
+        "ok": {
+            "type": "boolean"
+        },
+        "reason": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "message": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "origin": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "map": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "results": {
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "candidates": {
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "ok"
+    ]
+}

@@ -18,7 +18,7 @@ final readonly class GetMap extends ApiAction
 
     protected function request(ValidatedInput $input): Response
     {
-        return $this->client->forApp()->get('/api/v1/maps/'.$input->string('map_id'));
+        return $this->client->get('/v1/maps/'.$input->string('map_id'));
     }
 
     protected function map(array $data): MapData

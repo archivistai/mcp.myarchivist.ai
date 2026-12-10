@@ -100,34 +100,5 @@ class AppServiceProvider extends ServiceProvider
                     default: fn (PendingRequest $request) => $request->withToken($token),
                 );
         });
-
-        Http::macro('archivistApp', function (
-            ?string $token = null,
-            bool $usesApiKey = true,
-            ?PendingRequest $request = null,
-        ): PendingRequest {
-            $token ??= $usesApiKey
-                ? request()->header('x-api-key')
-                : request()->bearerToken();
-
-            if (empty($token)) {
-                throw new HttpClientException('Archivist API token is missing.');
-            }
-
-            return ($request ?? Http::createPendingRequest())
-                ->baseUrl(rtrim(config()->string('services.archivist.app_url'), '/'))
-                ->timeout(30)
-                ->connectTimeout(3)
-                ->asJson()
-                ->acceptJson()
-                ->throw(function (Response $response, RequestException $exception): never {
-                    throw ArchivistApiException::fromResponse($response, $exception);
-                })
-                ->when(
-                    value: $usesApiKey,
-                    callback: fn (PendingRequest $request) => $request->withHeader('x-api-key', $token),
-                    default: fn (PendingRequest $request) => $request->withToken($token),
-                );
-        });
     }
 }

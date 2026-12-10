@@ -1,0 +1,47 @@
+{
+    "properties": {
+        "ok": {
+            "type": "boolean"
+        },
+        "inside": {
+            "type": [
+                "boolean",
+                "null"
+            ]
+        },
+        "reason": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "message": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "inner": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "outer": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "matches": {
+            "type": [
+                "object",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "ok"
+    ]
+}

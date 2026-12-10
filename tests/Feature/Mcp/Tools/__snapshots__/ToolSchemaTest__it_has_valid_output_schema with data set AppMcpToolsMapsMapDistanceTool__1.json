@@ -1,0 +1,77 @@
+{
+    "properties": {
+        "ok": {
+            "type": "boolean"
+        },
+        "reason": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "message": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "from": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "to": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "map": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "distance": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "unit": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "distance_kilometers": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "bearing_degrees": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "bearing": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "candidates": {
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "ok"
+    ]
+}

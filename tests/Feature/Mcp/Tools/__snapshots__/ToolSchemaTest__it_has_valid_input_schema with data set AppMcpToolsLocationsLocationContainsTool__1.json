@@ -1,0 +1,19 @@
+{
+    "properties": {
+        "campaign_id": {
+            "type": "string"
+        },
+        "inner": {
+            "type": "string"
+        },
+        "outer": {
+            "type": "string"
+        }
+    },
+    "type": "object",
+    "required": [
+        "campaign_id",
+        "inner",
+        "outer"
+    ]
+}

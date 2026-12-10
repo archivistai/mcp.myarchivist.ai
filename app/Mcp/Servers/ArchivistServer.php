@@ -54,14 +54,18 @@ use App\Mcp\Tools\Links\ListLinksTool;
 use App\Mcp\Tools\Links\UpdateLinkTool;
 use App\Mcp\Tools\Locations\CreateLocationTool;
 use App\Mcp\Tools\Locations\DeleteLocationTool;
+use App\Mcp\Tools\Locations\GetLocationHierarchyTool;
 use App\Mcp\Tools\Locations\GetLocationTool;
 use App\Mcp\Tools\Locations\ListLocationsTool;
+use App\Mcp\Tools\Locations\LocationContainsTool;
 use App\Mcp\Tools\Locations\UpdateLocationTool;
 use App\Mcp\Tools\Maps\CreateMapTool;
 use App\Mcp\Tools\Maps\DeleteMapTool;
 use App\Mcp\Tools\Maps\GetMapTool;
 use App\Mcp\Tools\Maps\InitMapUploadTool;
 use App\Mcp\Tools\Maps\ListMapsTool;
+use App\Mcp\Tools\Maps\MapDistanceTool;
+use App\Mcp\Tools\Maps\NearestLocationsTool;
 use App\Mcp\Tools\Maps\UpdateMapTool;
 use App\Mcp\Tools\Moments\CreateMomentTool;
 use App\Mcp\Tools\Moments\DeleteMomentTool;
@@ -135,7 +139,13 @@ Textual references between records use `[[Target Name|Optional Alias]]` markup. 
 
 ## Maps
 
-Location maps are read and written with `list_maps`, `get_map`, `init_map_upload`, `create_map`, `update_map`, and `delete_map`. List results do not include image bytes. To add an image, call `init_map_upload`, PUT the bytes to `upload_url` with the returned headers, then pass `image_url` to `create_map` or `update_map`. Reuse `external_key` (for example `row20:<id>`) so a later sync updates the same map. Do not send inline image data.
+Location maps are read and written with `list_maps`, `get_map`, `init_map_upload`, `create_map`, `update_map`, and `delete_map`. These call the Archivist API at `/v1/maps`. List results do not include image bytes. To add an image, call `init_map_upload`, PUT the bytes to `upload_url` with the returned headers, then pass `image_url` to `create_map` or `update_map`. Reuse `external_key` (for example `row20:<id>`) so a later sync updates the same map. Do not send inline image data.
+
+`map_distance` answers how far it is between two locations on the same map, in that map's units. It needs both pins and a scale (`extent_width_km` and `extent_height_km`). If `ok` is false, repeat `message`: the scale may be missing, a location may not be placed, the pins may be on different maps, or a name may match more than one location. `nearest_locations` lists the closest pins. Bearing is clockwise from north; map rotation changes the bearing and not the distance.
+
+## Location tree
+
+`location_contains` answers whether one location is inside another. `get_location_hierarchy` returns what contains a location (parent and ancestors, outside in) plus children and descendants. This uses `parent_id`, not map pins. If a name is ambiguous, say so and ask for an id. Do not guess.
 
 ## Images
 
@@ -230,6 +240,8 @@ final class ArchivistServer extends Server
         CreateLocationTool::class,
         UpdateLocationTool::class,
         DeleteLocationTool::class,
+        GetLocationHierarchyTool::class,
+        LocationContainsTool::class,
 
         // Maps
         ListMapsTool::class,
@@ -238,6 +250,8 @@ final class ArchivistServer extends Server
         CreateMapTool::class,
         UpdateMapTool::class,
         DeleteMapTool::class,
+        MapDistanceTool::class,
+        NearestLocationsTool::class,
 
         // Items
         ListItemsTool::class,

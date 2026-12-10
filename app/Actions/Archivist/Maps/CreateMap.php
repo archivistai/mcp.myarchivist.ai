@@ -23,12 +23,17 @@ final readonly class CreateMap extends WriteApiAction
             'byte_size' => ['nullable', 'integer'],
             'width' => ['nullable', 'integer'],
             'height' => ['nullable', 'integer'],
+            'extent_width_km' => ['nullable', 'numeric'],
+            'extent_height_km' => ['nullable', 'numeric'],
+            'display_distance_unit' => ['nullable', 'string'],
+            'rotation_degrees' => ['nullable', 'numeric'],
+            'placements' => ['nullable', 'list'],
         ];
     }
 
     protected function request(ValidatedInput $input): Response
     {
-        return $this->client->forApp()->post('/api/v1/maps', $input->all());
+        return $this->client->post('/v1/maps', $input->all());
     }
 
     protected function map(array $data): MapData

@@ -1,0 +1,43 @@
+{
+    "properties": {
+        "campaign_id": {
+            "type": "string"
+        },
+        "location": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "map_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "x": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "y": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "limit": {
+            "minimum": 1,
+            "maximum": 20,
+            "type": [
+                "integer",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "campaign_id"
+    ]
+}

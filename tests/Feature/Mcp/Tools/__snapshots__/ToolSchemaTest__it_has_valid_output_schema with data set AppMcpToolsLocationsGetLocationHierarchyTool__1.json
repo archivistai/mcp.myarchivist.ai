@@ -1,0 +1,59 @@
+{
+    "properties": {
+        "ok": {
+            "type": "boolean"
+        },
+        "reason": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "message": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "location": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "parent": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "ancestors": {
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "children": {
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "descendants": {
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "descendants_truncated": {
+            "type": [
+                "boolean",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "ok"
+    ]
+}

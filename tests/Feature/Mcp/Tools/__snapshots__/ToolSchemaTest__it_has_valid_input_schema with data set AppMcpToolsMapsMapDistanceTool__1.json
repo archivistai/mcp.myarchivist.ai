@@ -1,0 +1,25 @@
+{
+    "properties": {
+        "campaign_id": {
+            "type": "string"
+        },
+        "from": {
+            "type": "string"
+        },
+        "to": {
+            "type": "string"
+        },
+        "map_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "campaign_id",
+        "from",
+        "to"
+    ]
+}

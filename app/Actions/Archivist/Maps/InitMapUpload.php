@@ -20,7 +20,7 @@ final readonly class InitMapUpload extends WriteApiAction
 
     protected function request(ValidatedInput $input): Response
     {
-        return $this->client->forApp()->post('/api/v1/maps/upload', $input->all());
+        return $this->client->post('/v1/maps/upload', $input->all());
     }
 
     protected function map(array $data): MapUploadData

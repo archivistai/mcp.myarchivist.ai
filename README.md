@@ -225,12 +225,16 @@ Existing OAuth clients that connected before `agent_write` was advertised need t
 | `create_location` | Create a location. Description wikilinks auto-resolve. |
 | `update_location` | Partially update a location. Read with `with_links: true` before editing. |
 | `delete_location` | Delete a location (child locations have parent_id cleared). |
+| `get_location_hierarchy` | Ancestors, parent, children, and descendants of a location. |
+| `location_contains` | Whether one location is inside another in the parent/child tree. |
 | `list_maps` | List maps for a campaign or location. Image bytes and version metadata are omitted. |
 | `get_map` | Get one map, including version summaries and the active image URL. |
 | `init_map_upload` | Reserve a presigned PUT for a map image (PNG, JPEG, WebP, GIF, AVIF, up to 50 MB). |
 | `create_map` | Attach a map to a location. The same `external_key` updates the existing map. |
 | `update_map` | Update a map. `expected_revision` rejects a stale write. |
 | `delete_map` | Delete a map and its versions. |
+| `map_distance` | Distance between two locations on the same map, in the map's units. |
+| `nearest_locations` | Nearest pins on a map. Real-world distance needs a scale. |
 | `list_items` | List items. Items include weapons, armour, artefacts, and other notable objects. |
 | `get_item` | Get a specific item by ID. |
 | `create_item` | Create an item. Description wikilinks auto-resolve. |

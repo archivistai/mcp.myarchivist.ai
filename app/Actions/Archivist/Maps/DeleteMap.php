@@ -31,7 +31,7 @@ final readonly class DeleteMap extends WriteApiAction
 
     protected function request(ValidatedInput $input): Response
     {
-        return $this->client->forApp()->delete('/api/v1/maps/'.$input->string('map_id'));
+        return $this->client->delete('/v1/maps/'.$input->string('map_id'));
     }
 
     protected function map(array $data): SuccessData

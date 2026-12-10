@@ -66,7 +66,37 @@
                 "null"
             ]
         },
+        "display_distance_unit": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "extent_width_km": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "extent_height_km": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "rotation_degrees": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
         "versions": {
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "placements": {
             "type": [
                 "array",
                 "null"

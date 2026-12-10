@@ -23,14 +23,19 @@ final readonly class UpdateMap extends WriteApiAction
             'byte_size' => ['nullable', 'integer'],
             'width' => ['nullable', 'integer'],
             'height' => ['nullable', 'integer'],
+            'extent_width_km' => ['nullable', 'numeric'],
+            'extent_height_km' => ['nullable', 'numeric'],
+            'display_distance_unit' => ['nullable', 'string'],
+            'rotation_degrees' => ['nullable', 'numeric'],
+            'placements' => ['nullable', 'list'],
             'expected_revision' => ['nullable', 'integer'],
         ];
     }
 
     protected function request(ValidatedInput $input): Response
     {
-        return $this->client->forApp()->patch(
-            '/api/v1/maps/'.$input->string('map_id'),
+        return $this->client->patch(
+            '/v1/maps/'.$input->string('map_id'),
             $input->except('map_id'),
         );
     }

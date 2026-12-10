@@ -22,7 +22,7 @@ final readonly class ListMaps extends ApiAction
 
     protected function request(ValidatedInput $input): Response
     {
-        return $this->client->forApp()->get('/api/v1/maps', $input->all());
+        return $this->client->get('/v1/maps', $input->all());
     }
 
     /**
