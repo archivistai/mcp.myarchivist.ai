@@ -139,7 +139,7 @@ Textual references between records use `[[Target Name|Optional Alias]]` markup. 
 
 ## Maps
 
-Location maps are read and written with `list_maps`, `get_map`, `init_map_upload`, `create_map`, `update_map`, and `delete_map`. These call the Archivist API at `/v1/maps`. List results do not include image bytes. To add an image, call `init_map_upload`, PUT the bytes to `upload_url` with the returned headers, then pass `image_url` to `create_map` or `update_map`. Reuse `external_key` (for example `row20:<id>`) so a later sync updates the same map. Do not send inline image data.
+Location maps are read and written with `list_maps`, `get_map`, `init_map_upload`, `create_map`, `update_map`, and `delete_map`. These call the Archivist API at `/v1/maps`. List results do not include image bytes. To add an image, call `init_map_upload`, PUT the bytes to `upload_url` with the returned headers, then pass `image_url` to `create_map` or `update_map`. Reuse `external_key` (for example `roll20:map:<game_id>:<graphic_id>`) so a later sync updates the same map. Do not send inline image data.
 
 `map_distance` answers how far it is between two locations on the same map, in that map's units. It needs both pins and a scale (`extent_width_km` and `extent_height_km`). If `ok` is false, repeat `message`: the scale may be missing, a location may not be placed, the pins may be on different maps, or a name may match more than one location. `nearest_locations` lists the closest pins. Bearing is clockwise from north; map rotation changes the bearing and not the distance.
 

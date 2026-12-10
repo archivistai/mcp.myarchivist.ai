@@ -50,7 +50,10 @@ class ArchivistClient
 
     private function request(?int $timeout = null): PendingRequest
     {
-        $request = Http::archivist(token: $this->token, usesApiKey: $this->usesApiKey);
+        $request = Http::archivist(
+            token: $this->token,
+            usesApiKey: $this->usesApiKey,
+        );
 
         if ($timeout !== null) {
             $request = $request->timeout($timeout);
