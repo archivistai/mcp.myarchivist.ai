@@ -73,6 +73,7 @@ use App\Mcp\Tools\Quotes\GetQuoteTool;
 use App\Mcp\Tools\Quotes\ListQuotesTool;
 use App\Mcp\Tools\Quotes\UpdateQuoteTool;
 use App\Mcp\Tools\Sessions\GetSessionCastAnalysisTool;
+use App\Mcp\Tools\Sessions\GetSessionCastInsightsTool;
 use App\Mcp\Tools\Sessions\GetSessionHandoutTool;
 use App\Mcp\Tools\Sessions\GetSessionTool;
 use App\Mcp\Tools\Sessions\GetSessionTranscriptTool;
@@ -168,6 +169,7 @@ final class ArchivistServer extends Server
         ListSessionsTool::class,
         GetSessionTool::class,
         GetSessionCastAnalysisTool::class,
+        GetSessionCastInsightsTool::class,
         GetSessionHandoutTool::class,
         GetSessionTranscriptTool::class,
         PatchSessionTool::class,
