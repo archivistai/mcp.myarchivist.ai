@@ -289,6 +289,14 @@ Character Arc is available for player characters (type `PC`).
 | `delete_link` | Delete a single Link row (does not rewrite the source's text). |
 | `bulk_link_maintenance` | Trigger campaign-wide link maintenance (add/remove/update) via webhook — requires an active subscription tier. |
 
+### Location maps
+
+| Tool | Description |
+|------|-------------|
+| `get-location-map-tool` | Read map metadata and the authenticated PNG path by `campaign_id` and `location_id`. Supply `map_id` if the location has multiple maps. A matching PNG preview is included when available. |
+| `update-map-tool` | Update the name, scale, or uploaded image by `map_id`. Provide the `expected_revision` from a fresh read. Use the map image URL returned by Archivist's map upload flow to replace an image. |
+| `delete-map-tool` | Delete the map, its versions, and its overlays by `map_id`. The location record remains. |
+
 ### Images
 
 | Tool | Description |

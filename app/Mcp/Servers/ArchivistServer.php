@@ -62,6 +62,9 @@ use App\Mcp\Tools\Locations\DeleteLocationTool;
 use App\Mcp\Tools\Locations\GetLocationTool;
 use App\Mcp\Tools\Locations\ListLocationsTool;
 use App\Mcp\Tools\Locations\UpdateLocationTool;
+use App\Mcp\Tools\Maps\DeleteMapTool;
+use App\Mcp\Tools\Maps\GetLocationMapTool;
+use App\Mcp\Tools\Maps\UpdateMapTool;
 use App\Mcp\Tools\Moments\CreateMomentTool;
 use App\Mcp\Tools\Moments\DeleteMomentTool;
 use App\Mcp\Tools\Moments\GetMomentTool;
@@ -261,6 +264,11 @@ final class ArchivistServer extends Server
         CreateLocationTool::class,
         UpdateLocationTool::class,
         DeleteLocationTool::class,
+
+        // Maps
+        GetLocationMapTool::class,
+        UpdateMapTool::class,
+        DeleteMapTool::class,
 
         // Items
         ListItemsTool::class,

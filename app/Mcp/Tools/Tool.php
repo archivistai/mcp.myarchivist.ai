@@ -84,6 +84,11 @@ abstract class Tool extends BaseTool
             return Response::error($this->connectionErrorMessage($e));
         }
 
+        return $this->formatResponse($response);
+    }
+
+    protected function formatResponse(ArchivistDto|LengthAwarePaginator $response): Response|ResponseFactory
+    {
         if ($response instanceof LengthAwarePaginator) {
             $structured = Arr::except($response->toArray(), [
                 'first_page_url',
